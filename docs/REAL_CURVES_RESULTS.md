@@ -72,6 +72,28 @@ A direct test of the paper's pair (MATH + InternLM-2-1.8B, [`PPE_RESULTS.md`](PP
 - **The weaker scorer falls more than the stronger one on the same answers** (InternLM 0.0077 vs Skywork 0.0014 from N=11), in the direction expected, but the difference is not significant. The rank profile agrees: the top-ranked answer of InternLM is slightly less accurate than ranks 5 to 16 (0.776 vs 0.785).
 - **The stake is small:** moving from N=1 to N=11 gains 0.026 (InternLM) and the best fixed N is worth at most 0.008 over N=256.
 
+## MATH held-out + DeBERTa: replication of the MATH-500 peak (3,000 questions, N up to 256)
+
+The only clearly significant peak so far (MATH-500 + DeBERTa, best N = 2, loss 0.049 by N = 256) had been seen on MATH-500 only. We re-scored the saved answers of our held-out run (3,000 new questions x 256 answers) with the same DeBERTa reward model, with the same input format as on MATH-500 (`results/math_gilbreth_deberta.csv`, same rows and correctness flags as `math_skywork_gilbreth.csv`).
+**Pre-registered before any DeBERTa score on these questions existed** (commit `ad5aeb5`): accuracy at N = 2 minus accuracy at N = 256 with the 95% bootstrap interval over the questions; the peak replicates if the lower bound is above 0.
+
+| | Mean score correct vs wrong | N=1 | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | Best N (acc) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **DeBERTa, held-out (3,000 questions)** | -1.62 vs -2.73 | 0.758 | 0.763 | 0.763 | 0.759 | 0.754 | 0.748 | 0.742 | 0.735 | 0.728 | 3 (0.764) |
+| DeBERTa, MATH-500 (500 questions) | -1.78 vs -2.91 | 0.749 | 0.751 | 0.748 | 0.743 | 0.738 | 0.732 | 0.727 | 0.720 | 0.702 | 2 (0.751) |
+
+| Test (bootstrap over 3,000 questions) | Value (95% interval) | |
+|---|---|---|
+| **Pre-registered:** decline N=2 to N=256, DeBERTa | **+0.0357 [+0.0259, +0.0455]** | **significant: the peak replicates** |
+| Gain N=1 to N=2, DeBERTa | +0.0056 [+0.0044, +0.0068] | significant |
+| Decline N=2 to N=256, InternLM (same answers) | -0.0030 [-0.0122, +0.0061] | no decline |
+| Decline N=2 to N=256, Skywork-0.6B (same answers) | -0.0245 [-0.0339, -0.0151] | no decline (still rising) |
+
+- **The DeBERTa peak replicates on 3,000 new questions.** Accuracy rises very slightly to N = 3 (0.764) and then falls steadily to 0.728 at N = 256, a loss of 0.036 (0.049 on MATH-500, same direction and similar size, a little smaller).
+- **The rank profile shows the mechanism most clearly of all our tables:** the accuracy of the answers falls steadily towards the top of the score ranking: top-ranked 0.728, ranks 2 to 4 0.744, ranks 5 to 16 0.755, ranks 17 to 64 0.766. The most DeBERTa-approved answers are the least accurate ones.
+- **It is the weakest scorer that over-optimizes:** on the same 3,000 answers, Skywork-0.6B (score gap 8.24 vs 4.25) and InternLM-2-1.8B keep rising or flatten, DeBERTa (gap -1.62 vs -2.73) falls.
+- **The stake is still small in absolute terms** (best N = 3 is worth 0.036 over N = 256 and 0.006 over N = 1), but this is the one setting where more sampling clearly hurts.
+
 ## Coding feasibility (MBPP+, pre-generated solutions)
 
 Data: `lmarena-ai/PPE-MBPP-Plus-Best-of-K` (507 rows = 298 distinct MBPP+ tasks x several generator models; each row has 32 solutions from ONE generator with a unit-test result per solution). A row is one "question" with 32 candidates, so N <= 32. Scored with `experiments/coding/score_ppe_mbpp.py`:

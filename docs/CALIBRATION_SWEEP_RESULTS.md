@@ -68,6 +68,25 @@ All regrets are at most 0.008: the real curve is nearly flat after N=30 (going t
 
 The dyadic layout and the direct empirical method are tied (paired differences between -0.0004 and +0.0003) and both keep improving with more data, while the other layouts stop at floors of 0.003 to 0.008 (K=3 equal beats the empirical method up to about 100 questions, then loses). All regrets are below 0.009: the curve is nearly flat near its peak, so the stakes are small. Figure: [`math_internlm_sweep.png`](math_internlm_sweep.png).
 
+### MATH held-out + DeBERTa (3,000 questions: eval 2,400, calibration pool 600; real best N: median 3, 10-90% range 3 to 3; N=1 loses 0.0058, N=256 loses 0.0360)
+
+A sharp peak at a small N with many questions: the setting in which choosing N matters most.
+
+| Layout | 10 | 25 | 50 | 100 | 200 | 400 | 600 | Floor |
+|---|---|---|---|---|---|---|---|---|
+| K=3 equal | 0.0127 | 0.0121 | 0.0109 | 0.0103 | 0.0096 | 0.0086 | 0.0078 | 0.0019 |
+| K=5 equal | 0.0113 | 0.0097 | 0.0076 | 0.0050 | 0.0025 | 0.0008 | 0.0005 | 0.0000 |
+| K=3 top 5% | 0.0129 | 0.0095 | 0.0067 | 0.0036 | 0.0014 | 0.0008 | 0.0008 | 0.0007 |
+| **K=6 dyadic** | 0.0122 | 0.0089 | 0.0061 | 0.0034 | 0.0014 | 0.0007 | 0.0005 | 0.0004 |
+| **Empirical (direct)** | 0.0161 | 0.0118 | 0.0079 | 0.0046 | 0.0014 | 0.0004 | 0.0002 | |
+
+Paired difference to the empirical method (negative = K-level model better): dyadic -0.0038 / -0.0029 / -0.0018 / -0.0012 / 0.0000 / +0.0003 / +0.0003 for 10 / 25 / 50 / 100 / 200 / 400 / 600 questions; K=5 equal -0.0047 at 10 questions and about +0.0004 from 100 on; K=3 equal -0.0033 at 10 questions but +0.0076 to +0.0082 from 200 on.
+
+- **With few calibration questions (10 to 100) the K-level layouts beat the empirical method** (dyadic 0.0122 vs 0.0161 at n=10, 0.0034 vs 0.0046 at n=100), the same finding as on MATH-500 + DeBERTa.
+- **With 200 or more questions the empirical method catches up and wins slightly** (0.0002 vs 0.0005 at n=600); all of K=5 equal, K=3 top 5% and dyadic reach regrets below 0.001.
+- **K=3 equal is the only layout that fails here** (0.0078 at n=600): its top level (33%) is wider than the region where accuracy falls.
+- All regrets are small in absolute terms (at most 0.016), as the whole curve loses at most 0.036. Figure: [`math_deberta_sweep.png`](math_deberta_sweep.png).
+
 ## Comparison with the direct empirical baseline
 
 Mean regret of the baseline, and the **paired difference** (K-level model minus empirical, same splits; negative = our method is better, mean +- standard error).
