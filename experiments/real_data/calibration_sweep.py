@@ -26,6 +26,9 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sweep_io import write_rows
+
 from discretization_check import load_questions, sort_by_score, real_weights, level_weights
 
 rng = np.random.default_rng(0)
@@ -166,7 +169,7 @@ def sweep_table(path):
     for name, (by_size, _) in results.items():
         if name != EMPIRICAL:
             print(f"  {name:<12} | {paired_difference_row(by_size, results[EMPIRICAL][0], sizes)}")
-    return {"sizes": sizes, "results": results, "n_max": n_max}
+    return {"sizes": sizes, "results": results, "n_max": n_max, "real_best_N": float(np.median(real_best_N))}
 
 
 # ---------------------------------------------------------------------------
@@ -174,6 +177,13 @@ def sweep_table(path):
 # ---------------------------------------------------------------------------
 paths = sys.argv[1:]
 summaries = [sweep_table(path) for path in paths]
+
+# Save the numbers (one CSV per table) so that figures can be rebuilt without copying them from the printed tables.
+for path, summary in zip(paths, summaries):
+    rows = [("calibration", Path(path).stem, name, size, r["regret"].mean(), r["regret"].std() / np.sqrt(N_SPLITS),
+             r["N_hat"].mean(), float(np.median(r["N_hat"])), float(disc.mean()), summary["real_best_N"])
+            for name, (by_size, disc) in summary["results"].items() for size, r in by_size.items()]
+    print(f"saved {write_rows('calibration_' + Path(path).stem, rows)}")
 
 fig, axes = plt.subplots(1, len(paths), figsize=(5.5 * len(paths), 4.2), squeeze=False)
 for ax, path, summary in zip(axes[0], paths, summaries):

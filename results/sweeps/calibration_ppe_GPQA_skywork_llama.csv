@@ -1,0 +1,16 @@
+experiment,setting,method,n,mean_regret,std_err,mean_N_hat,median_N_hat,floor,best_N
+calibration,ppe_GPQA_skywork_llama,K=3 equal,10,0.0205593,0.00089678,21.07,32,0.00151221,32
+calibration,ppe_GPQA_skywork_llama,K=3 equal,25,0.0130897,0.000715358,24.608,32,0.00151221,32
+calibration,ppe_GPQA_skywork_llama,K=3 equal,50,0.00739835,0.000513296,27.731,32,0.00151221,32
+calibration,ppe_GPQA_skywork_llama,K=5 equal,10,0.0194039,0.000874394,21.058,32,0.00151221,32
+calibration,ppe_GPQA_skywork_llama,K=5 equal,25,0.0119658,0.000693758,24.98,32,0.00151221,32
+calibration,ppe_GPQA_skywork_llama,K=5 equal,50,0.00608283,0.000478656,28.535,32,0.00151221,32
+calibration,ppe_GPQA_skywork_llama,K=3 top 5%,10,0.0192395,0.000848901,20.699,32,0.00151221,32
+calibration,ppe_GPQA_skywork_llama,K=3 top 5%,25,0.0137456,0.000722357,23.795,32,0.00151221,32
+calibration,ppe_GPQA_skywork_llama,K=3 top 5%,50,0.00856962,0.000538501,26.938,32,0.00151221,32
+calibration,ppe_GPQA_skywork_llama,K=6 dyadic,10,0.0184466,0.000822127,18.922,20,0.000725315,32
+calibration,ppe_GPQA_skywork_llama,K=6 dyadic,25,0.0135288,0.000669614,21.02,24,0.000725315,32
+calibration,ppe_GPQA_skywork_llama,K=6 dyadic,50,0.00900873,0.000452349,23.866,32,0.000725315,32
+calibration,ppe_GPQA_skywork_llama,Empirical (direct),10,0.0174237,0.000761465,18.575,18,0,32
+calibration,ppe_GPQA_skywork_llama,Empirical (direct),25,0.0136956,0.000615164,19.939,20,0,32
+calibration,ppe_GPQA_skywork_llama,Empirical (direct),50,0.0110883,0.000495892,21.908,26,0,32

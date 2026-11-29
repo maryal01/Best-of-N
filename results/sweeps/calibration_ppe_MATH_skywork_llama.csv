@@ -1,0 +1,16 @@
+experiment,setting,method,n,mean_regret,std_err,mean_N_hat,median_N_hat,floor,best_N
+calibration,ppe_MATH_skywork_llama,K=3 equal,10,0.00619035,0.000498823,30.086,32,0.00303921,22
+calibration,ppe_MATH_skywork_llama,K=3 equal,25,0.00323397,0.000125239,31.786,32,0.00303921,22
+calibration,ppe_MATH_skywork_llama,K=3 equal,50,0.00303921,0.000104719,32,32,0.00303921,22
+calibration,ppe_MATH_skywork_llama,K=5 equal,10,0.00878919,0.000543843,25.562,32,0.00303921,22
+calibration,ppe_MATH_skywork_llama,K=5 equal,25,0.00427579,0.00021479,29.046,32,0.00303921,22
+calibration,ppe_MATH_skywork_llama,K=5 equal,50,0.00323241,0.000119977,31.133,32,0.00303921,22
+calibration,ppe_MATH_skywork_llama,K=3 top 5%,10,0.00951538,0.000474716,23.991,32,0.00303921,22
+calibration,ppe_MATH_skywork_llama,K=3 top 5%,25,0.00580275,0.000229818,26.998,32,0.00303921,22
+calibration,ppe_MATH_skywork_llama,K=3 top 5%,50,0.00432528,0.000166528,29.489,32,0.00303921,22
+calibration,ppe_MATH_skywork_llama,K=6 dyadic,10,0.010037,0.000543502,20.271,22,0.00127269,22
+calibration,ppe_MATH_skywork_llama,K=6 dyadic,25,0.00621656,0.000225031,21.891,25,0.00127269,22
+calibration,ppe_MATH_skywork_llama,K=6 dyadic,50,0.00519673,0.000160982,23.438,30.5,0.00127269,22
+calibration,ppe_MATH_skywork_llama,Empirical (direct),10,0.0120015,0.000572342,18.734,18,0,22
+calibration,ppe_MATH_skywork_llama,Empirical (direct),25,0.00810025,0.00030919,19.861,20,0,22
+calibration,ppe_MATH_skywork_llama,Empirical (direct),50,0.00657827,0.000210877,21.03,22,0,22

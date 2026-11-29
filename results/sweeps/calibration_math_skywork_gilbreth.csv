@@ -1,0 +1,36 @@
+experiment,setting,method,n,mean_regret,std_err,mean_N_hat,median_N_hat,floor,best_N
+calibration,math_skywork_gilbreth,K=3 equal,10,0.00601423,0.000372856,68.142,86,0.00184196,29
+calibration,math_skywork_gilbreth,K=3 equal,25,0.00268609,0.000130276,78.844,86,0.00184196,29
+calibration,math_skywork_gilbreth,K=3 equal,50,0.00194946,3.98264e-05,83.798,86,0.00184196,29
+calibration,math_skywork_gilbreth,K=3 equal,100,0.00182871,1.97011e-05,85.595,86,0.00184196,29
+calibration,math_skywork_gilbreth,K=3 equal,200,0.00183619,1.96846e-05,85.828,86,0.00184196,29
+calibration,math_skywork_gilbreth,K=3 equal,400,0.00183974,1.96752e-05,85.936,86,0.00184196,29
+calibration,math_skywork_gilbreth,K=3 equal,600,0.00184136,1.96961e-05,85.982,86,0.00184196,29
+calibration,math_skywork_gilbreth,K=5 equal,10,0.00826086,0.000369158,102.618,147,0.00341588,29
+calibration,math_skywork_gilbreth,K=5 equal,25,0.00477034,0.000157827,119.037,150,0.00341588,29
+calibration,math_skywork_gilbreth,K=5 equal,50,0.00375894,6.6325e-05,132.401,150,0.00341588,29
+calibration,math_skywork_gilbreth,K=5 equal,100,0.00339327,3.7201e-05,142.48,150,0.00341588,29
+calibration,math_skywork_gilbreth,K=5 equal,200,0.00340188,3.30757e-05,148.291,150,0.00341588,29
+calibration,math_skywork_gilbreth,K=5 equal,400,0.00340965,3.27958e-05,149.601,150,0.00341588,29
+calibration,math_skywork_gilbreth,K=5 equal,600,0.00341101,3.28026e-05,149.686,150,0.00341588,29
+calibration,math_skywork_gilbreth,K=3 top 5%,10,0.00708754,0.00033111,169.375,256,0.00351028,29
+calibration,math_skywork_gilbreth,K=3 top 5%,25,0.00456007,0.000133373,190.917,256,0.00351028,29
+calibration,math_skywork_gilbreth,K=3 top 5%,50,0.00382205,5.95875e-05,214.823,256,0.00351028,29
+calibration,math_skywork_gilbreth,K=3 top 5%,100,0.00361596,5.31065e-05,232.048,256,0.00351028,29
+calibration,math_skywork_gilbreth,K=3 top 5%,200,0.00353614,5.30472e-05,251.552,256,0.00351028,29
+calibration,math_skywork_gilbreth,K=3 top 5%,400,0.00351073,5.30174e-05,255.51,256,0.00351028,29
+calibration,math_skywork_gilbreth,K=3 top 5%,600,0.00351028,5.30447e-05,256,256,0.00351028,29
+calibration,math_skywork_gilbreth,K=6 dyadic,10,0.00671342,0.00036727,121.527,43,0.00114124,29
+calibration,math_skywork_gilbreth,K=6 dyadic,25,0.00397709,0.000178673,123.566,43.5,0.00114124,29
+calibration,math_skywork_gilbreth,K=6 dyadic,50,0.00285068,7.45506e-05,131.668,58.5,0.00114124,29
+calibration,math_skywork_gilbreth,K=6 dyadic,100,0.00252361,6.44193e-05,134.683,68,0.00114124,29
+calibration,math_skywork_gilbreth,K=6 dyadic,200,0.00226271,6.32829e-05,130.617,59,0.00114124,29
+calibration,math_skywork_gilbreth,K=6 dyadic,400,0.00202326,6.28851e-05,128.687,59,0.00114124,29
+calibration,math_skywork_gilbreth,K=6 dyadic,600,0.00203067,6.54438e-05,130.621,60,0.00114124,29
+calibration,math_skywork_gilbreth,Empirical (direct),10,0.00651936,0.000325027,135.584,127,0,29
+calibration,math_skywork_gilbreth,Empirical (direct),25,0.00428809,0.000163628,129.218,93.5,0,29
+calibration,math_skywork_gilbreth,Empirical (direct),50,0.00325519,9.96712e-05,123.888,72.5,0,29
+calibration,math_skywork_gilbreth,Empirical (direct),100,0.00280318,7.12755e-05,121.242,67,0,29
+calibration,math_skywork_gilbreth,Empirical (direct),200,0.0025149,6.81704e-05,113.483,48,0,29
+calibration,math_skywork_gilbreth,Empirical (direct),400,0.00228668,7.10032e-05,107.414,39,0,29
+calibration,math_skywork_gilbreth,Empirical (direct),600,0.00208997,7.50749e-05,94.498,33,0,29

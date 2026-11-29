@@ -1,0 +1,16 @@
+experiment,setting,method,n,mean_regret,std_err,mean_N_hat,median_N_hat,floor,best_N
+calibration,ppe_MATH_internlm,K=3 equal,10,0.0252415,0.00041328,24.903,32,0.0260802,7
+calibration,ppe_MATH_internlm,K=3 equal,25,0.0236814,0.000346024,27.974,32,0.0260802,7
+calibration,ppe_MATH_internlm,K=3 equal,50,0.0247041,0.00031254,30.176,32,0.0260802,7
+calibration,ppe_MATH_internlm,K=5 equal,10,0.0208676,0.000483995,19.928,32,0.0257036,7
+calibration,ppe_MATH_internlm,K=5 equal,25,0.0185367,0.000418726,21.626,32,0.0257036,7
+calibration,ppe_MATH_internlm,K=5 equal,50,0.0186003,0.000417578,23.393,32,0.0257036,7
+calibration,ppe_MATH_internlm,K=3 top 5%,10,0.019576,0.000545173,16.568,7,0.000157451,7
+calibration,ppe_MATH_internlm,K=3 top 5%,25,0.014745,0.000470776,16.067,7,0.000157451,7
+calibration,ppe_MATH_internlm,K=3 top 5%,50,0.0131047,0.000473086,15.639,7,0.000157451,7
+calibration,ppe_MATH_internlm,K=6 dyadic,10,0.0182017,0.000542715,15.598,9,0.000456096,7
+calibration,ppe_MATH_internlm,K=6 dyadic,25,0.013245,0.000463211,14.176,8,0.000456096,7
+calibration,ppe_MATH_internlm,K=6 dyadic,50,0.0110556,0.000441484,13.632,8,0.000456096,7
+calibration,ppe_MATH_internlm,Empirical (direct),10,0.0182932,0.00050188,15.864,10,0,7
+calibration,ppe_MATH_internlm,Empirical (direct),25,0.014133,0.00043423,14.336,8,0,7
+calibration,ppe_MATH_internlm,Empirical (direct),50,0.0121159,0.000445764,13.411,8,0,7

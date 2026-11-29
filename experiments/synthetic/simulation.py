@@ -14,10 +14,14 @@ For each parameter regime (how rare the top level s3 is) we:
 
 Run:  python experiments/synthetic/simulation.py        (needs numpy, matplotlib)
 """
+import sys
 from pathlib import Path
 
 import numpy as np
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sweep_io import write_rows
 
 rng = np.random.default_rng(0)
 
@@ -156,6 +160,13 @@ for name, res in results.items():
               f" | {r['regret'].mean():>11.4f} | {std_err:>8.4f}"
               f" | {r['p3_error']:>11.4f} | {r['missing']:>9.1%}")
     print()
+
+
+# Save the numbers (see experiments/sweep_io.py)
+rows = [("synthetic_k3", name, "plug-in", n, r["regret"].mean(), r["regret"].std() / np.sqrt(N_TRIALS), r["N_hat"].mean(),
+         float(np.median(r["N_hat"])), None, res["true_N"])
+        for name, res in results.items() for n, r in res["by_size"].items()]
+print(f"saved {write_rows('synthetic_k3', rows)}\n")
 
 
 # ---------------------------------------------------------------------------

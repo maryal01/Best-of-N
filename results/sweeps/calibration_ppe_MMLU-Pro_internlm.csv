@@ -1,0 +1,21 @@
+experiment,setting,method,n,mean_regret,std_err,mean_N_hat,median_N_hat,floor,best_N
+calibration,ppe_MMLU-Pro_internlm,K=3 equal,10,0.0216413,0.000397973,18.862,32,0.0196837,12
+calibration,ppe_MMLU-Pro_internlm,K=3 equal,25,0.0178944,0.000362511,20.165,32,0.0196837,12
+calibration,ppe_MMLU-Pro_internlm,K=3 equal,50,0.0158731,0.000305598,21.594,32,0.0196837,12
+calibration,ppe_MMLU-Pro_internlm,K=3 equal,100,0.0163,0.000272967,24.031,32,0.0196837,12
+calibration,ppe_MMLU-Pro_internlm,K=5 equal,10,0.0202835,0.00042934,16.451,8,0.0156343,12
+calibration,ppe_MMLU-Pro_internlm,K=5 equal,25,0.016614,0.000376317,17.864,14,0.0156343,12
+calibration,ppe_MMLU-Pro_internlm,K=5 equal,50,0.0147567,0.000318683,18.943,32,0.0156343,12
+calibration,ppe_MMLU-Pro_internlm,K=5 equal,100,0.0145008,0.000296125,20.06,32,0.0156343,12
+calibration,ppe_MMLU-Pro_internlm,K=3 top 5%,10,0.020949,0.000436978,18.286,32,0.0192608,12
+calibration,ppe_MMLU-Pro_internlm,K=3 top 5%,25,0.0183102,0.000407425,19.955,32,0.0192608,12
+calibration,ppe_MMLU-Pro_internlm,K=3 top 5%,50,0.0165545,0.000359851,21.392,32,0.0192608,12
+calibration,ppe_MMLU-Pro_internlm,K=3 top 5%,100,0.0167717,0.0003182,23.272,32,0.0192608,12
+calibration,ppe_MMLU-Pro_internlm,K=6 dyadic,10,0.0181436,0.000482345,15.874,12,0.000667633,12
+calibration,ppe_MMLU-Pro_internlm,K=6 dyadic,25,0.0147153,0.000455129,16.084,12,0.000667633,12
+calibration,ppe_MMLU-Pro_internlm,K=6 dyadic,50,0.0123515,0.000401302,16.877,13,0.000667633,12
+calibration,ppe_MMLU-Pro_internlm,K=6 dyadic,100,0.0110153,0.000374089,17.114,14,0.000667633,12
+calibration,ppe_MMLU-Pro_internlm,Empirical (direct),10,0.016236,0.000452802,14.847,11,0,12
+calibration,ppe_MMLU-Pro_internlm,Empirical (direct),25,0.0129149,0.000399091,14.389,11,0,12
+calibration,ppe_MMLU-Pro_internlm,Empirical (direct),50,0.0110468,0.000341925,14.286,11,0,12
+calibration,ppe_MMLU-Pro_internlm,Empirical (direct),100,0.00940247,0.000304759,13.435,11,0,12

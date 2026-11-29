@@ -1,0 +1,36 @@
+experiment,setting,method,n,mean_regret,std_err,mean_N_hat,median_N_hat,floor,best_N
+calibration,math_gilbreth_deberta,K=3 equal,10,0.0127455,0.000344744,37.986,5,0.00186003,3
+calibration,math_gilbreth_deberta,K=3 equal,25,0.0120927,0.00035171,36.931,5,0.00186003,3
+calibration,math_gilbreth_deberta,K=3 equal,50,0.0109158,0.000358166,34.38,5,0.00186003,3
+calibration,math_gilbreth_deberta,K=3 equal,100,0.0103125,0.000361497,33.268,5,0.00186003,3
+calibration,math_gilbreth_deberta,K=3 equal,200,0.00960934,0.000356464,31.191,5,0.00186003,3
+calibration,math_gilbreth_deberta,K=3 equal,400,0.00857923,0.000343373,27.698,5,0.00186003,3
+calibration,math_gilbreth_deberta,K=3 equal,600,0.00779335,0.000327964,24.545,5,0.00186003,3
+calibration,math_gilbreth_deberta,K=5 equal,10,0.0113379,0.000409031,46.041,3,2.14958e-05,3
+calibration,math_gilbreth_deberta,K=5 equal,25,0.00971903,0.000402252,40.464,3,2.14958e-05,3
+calibration,math_gilbreth_deberta,K=5 equal,50,0.00758565,0.000380847,32.538,3,2.14958e-05,3
+calibration,math_gilbreth_deberta,K=5 equal,100,0.00501959,0.000323489,21.883,3,2.14958e-05,3
+calibration,math_gilbreth_deberta,K=5 equal,200,0.002541,0.000223368,11.279,3,2.14958e-05,3
+calibration,math_gilbreth_deberta,K=5 equal,400,0.000819739,8.91371e-05,4.43,3,2.14958e-05,3
+calibration,math_gilbreth_deberta,K=5 equal,600,0.000498087,5.06075e-05,3.63,3,2.14958e-05,3
+calibration,math_gilbreth_deberta,K=3 top 5%,10,0.0129084,0.000478525,76.13,4,0.00067538,3
+calibration,math_gilbreth_deberta,K=3 top 5%,25,0.00953337,0.000433868,54.684,4,0.00067538,3
+calibration,math_gilbreth_deberta,K=3 top 5%,50,0.00672,0.000376149,37.646,4,0.00067538,3
+calibration,math_gilbreth_deberta,K=3 top 5%,100,0.00359618,0.000266667,18.561,4,0.00067538,3
+calibration,math_gilbreth_deberta,K=3 top 5%,200,0.00138734,0.000115255,6.296,4,0.00067538,3
+calibration,math_gilbreth_deberta,K=3 top 5%,400,0.000819051,2.22205e-05,4.006,4,0.00067538,3
+calibration,math_gilbreth_deberta,K=3 top 5%,600,0.000776482,1.96085e-05,4.003,4,0.00067538,3
+calibration,math_gilbreth_deberta,K=6 dyadic,10,0.0122365,0.000438995,64.721,5,0.00035139,3
+calibration,math_gilbreth_deberta,K=6 dyadic,25,0.00885232,0.000384157,42.942,4,0.00035139,3
+calibration,math_gilbreth_deberta,K=6 dyadic,50,0.00610036,0.000324862,27.697,4,0.00035139,3
+calibration,math_gilbreth_deberta,K=6 dyadic,100,0.00341345,0.000230907,13.718,4,0.00035139,3
+calibration,math_gilbreth_deberta,K=6 dyadic,200,0.00135497,0.000105829,5.309,4,0.00035139,3
+calibration,math_gilbreth_deberta,K=6 dyadic,400,0.000652139,2.56911e-05,3.635,4,0.00035139,3
+calibration,math_gilbreth_deberta,K=6 dyadic,600,0.00054839,1.95762e-05,3.589,4,0.00035139,3
+calibration,math_gilbreth_deberta,Empirical (direct),10,0.016071,0.000489467,92.901,8,0,3
+calibration,math_gilbreth_deberta,Empirical (direct),25,0.0117515,0.000467499,65.504,4,0,3
+calibration,math_gilbreth_deberta,Empirical (direct),50,0.00793195,0.000421474,44.524,3,0,3
+calibration,math_gilbreth_deberta,Empirical (direct),100,0.00456829,0.000343184,26.889,3,0,3
+calibration,math_gilbreth_deberta,Empirical (direct),200,0.00137762,0.000183661,8.617,3,0,3
+calibration,math_gilbreth_deberta,Empirical (direct),400,0.000373168,6.31299e-05,3.29,3,0,3
+calibration,math_gilbreth_deberta,Empirical (direct),600,0.00021487,9.57643e-06,2.726,3,0,3

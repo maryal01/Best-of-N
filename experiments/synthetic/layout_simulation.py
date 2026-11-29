@@ -25,7 +25,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "real_data"))
-from discretization_check import level_weights          # weights that turn sorted correctness into level means
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from discretization_check import level_weights
+from sweep_io import write_rows          # weights that turn sorted correctness into level means
 
 rng = np.random.default_rng(0)
 
@@ -147,6 +149,12 @@ for wname, w in worlds.items():
     for m in methods:
         row = " | ".join(f"{w['by_size'][n][m]['regret'].mean():>7.4f}" for n in SAMPLE_SIZES)
         print(f"  {m:<20} | {row} | {floors[wname].get(m, 0.0):>6.4f}")
+
+# Save the numbers (see experiments/sweep_io.py)
+rows = [("synthetic_layout", wname, m, n, w["by_size"][n][m]["regret"].mean(), w["by_size"][n][m]["regret"].std() / np.sqrt(N_TRIALS),
+         w["by_size"][n][m]["N_hat"].mean(), float(np.median(w["by_size"][n][m]["N_hat"])), floors[wname].get(m, 0.0), w["true_N"])
+        for wname, w in worlds.items() for m in methods for n in SAMPLE_SIZES]
+print(f"\nsaved {write_rows('synthetic_layout', rows)}")
 
 # ---------------------------------------------------------------------------
 # 5. Plot: one panel per world

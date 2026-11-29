@@ -1,0 +1,21 @@
+experiment,setting,method,n,mean_regret,std_err,mean_N_hat,median_N_hat,floor,best_N
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=3 equal,10,0.00666779,0.000506021,69.315,86,0.000327807,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=3 equal,25,0.002245,0.000241673,77.908,86,0.000327807,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=3 equal,50,0.000617085,7.39021e-05,83.724,86,0.000327807,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=3 equal,100,0.000318846,1.13303e-05,85.612,86,0.000327807,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=5 equal,10,0.0109836,0.000492182,105.133,150,0.00346041,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=5 equal,25,0.00693158,0.000264506,116.204,150,0.00346041,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=5 equal,50,0.00494995,0.000151897,129.179,150,0.00346041,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=5 equal,100,0.00396477,8.60385e-05,140.761,150,0.00346041,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=3 top 5%,10,0.0153315,0.000381676,185.303,256,0.0119739,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=3 top 5%,25,0.0129102,0.000183862,201.891,256,0.0119739,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=3 top 5%,50,0.0122688,0.00011741,222.027,256,0.0119739,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=3 top 5%,100,0.0120752,0.00010952,239.921,256,0.0119739,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=6 dyadic,10,0.0138282,0.000427854,141.286,247,0.0118276,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=6 dyadic,25,0.0111422,0.000263222,144.675,256,0.0118276,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=6 dyadic,50,0.0099873,0.000175953,162.501,256,0.0118276,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,K=6 dyadic,100,0.00997107,0.000162315,183.682,256,0.0118276,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,Empirical (direct),10,0.0121937,0.000431941,121.967,88,0,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,Empirical (direct),25,0.00875915,0.000284319,103.943,71.5,0,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,Empirical (direct),50,0.00670708,0.000225409,93.395,69,0,70
+calibration,math500_Skywork-Reward-V2-Qwen3-0.6B,Empirical (direct),100,0.00537204,0.000204926,88.285,70,0,70

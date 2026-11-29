@@ -21,10 +21,14 @@ Part B: the world has K = 20 levels but the estimator only sees COARSER levels (
 Regret = V(N*) - V(N_hat), always on the TRUE K-level curve.
 Run from the repo root:  python experiments/synthetic/k_level_simulation.py   (needs numpy, matplotlib)
 """
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sweep_io import write_rows
 
 rng = np.random.default_rng(0)
 
@@ -174,6 +178,14 @@ print(f"\nPart B: true K = {K_TRUE_B}, estimator merges levels into K_coarse gro
 print(f"  {'K_coarse':>8} | {'floor':>6} | {'N_floor':>7} | {header}")
 for Kc, r in results_b.items():
     print(f"  {Kc:>8} | {r['floor']:>6.4f} | {r['N_floor']:>7} | {regret_line(r['by_size'])}")
+
+
+# Save the numbers (see experiments/sweep_io.py)
+stats = lambda r: (r["regret"].mean(), r["regret"].std() / np.sqrt(N_TRIALS), r["N_hat"].mean(), float(np.median(r["N_hat"])))
+write_rows("synthetic_k_level_a", [("synthetic_k_level_a", f"K={K}", "plug-in", n, *stats(r["by_size"][n]), None, r["true_N"])
+                                   for K, r in results_a.items() for n in SAMPLE_SIZES])
+write_rows("synthetic_k_level_b", [("synthetic_k_level_b", f"true K={K_TRUE_B}", f"merged into {Kc}", n, *stats(r["by_size"][n]), r["floor"], r["N_floor"])
+                                   for Kc, r in results_b.items() for n in SAMPLE_SIZES])
 
 
 # ---------------------------------------------------------------------------

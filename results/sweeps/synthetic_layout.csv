@@ -1,0 +1,91 @@
+experiment,setting,method,n,mean_regret,std_err,mean_N_hat,median_N_hat,floor,best_N
+synthetic_layout,wide tail (top 20%),Empirical (direct),50,0.0849933,0.00312929,99.818,4,0,3
+synthetic_layout,wide tail (top 20%),Empirical (direct),100,0.0798806,0.00316698,96.539,4,0,3
+synthetic_layout,wide tail (top 20%),Empirical (direct),200,0.0777417,0.00325127,99.233,4,0,3
+synthetic_layout,wide tail (top 20%),Empirical (direct),500,0.0491935,0.00285581,62.995,3,0,3
+synthetic_layout,wide tail (top 20%),Empirical (direct),1000,0.0270538,0.00225953,36.619,3,0,3
+synthetic_layout,wide tail (top 20%),Empirical (direct),2000,0.00935881,0.00137147,14.769,3,0,3
+synthetic_layout,wide tail (top 20%),K=3 equal,50,0.153467,0.00313968,197.711,300,0.224555,3
+synthetic_layout,wide tail (top 20%),K=3 equal,100,0.154177,0.00319149,202.468,300,0.224555,3
+synthetic_layout,wide tail (top 20%),K=3 equal,200,0.161763,0.00310477,213.877,300,0.224555,3
+synthetic_layout,wide tail (top 20%),K=3 equal,500,0.191057,0.00243443,252.809,300,0.224555,3
+synthetic_layout,wide tail (top 20%),K=3 equal,1000,0.206283,0.00184328,273.514,300,0.224555,3
+synthetic_layout,wide tail (top 20%),K=3 equal,2000,0.219138,0.00101214,291.784,300,0.224555,3
+synthetic_layout,wide tail (top 20%),K=5 equal,50,0.0859028,0.00314643,102.166,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=5 equal,100,0.0639079,0.00291721,75.748,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=5 equal,200,0.0437965,0.00251657,50.753,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=5 equal,500,0.0176848,0.001474,17.485,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=5 equal,1000,0.00733229,0.000545588,5.295,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=5 equal,2000,0.00409444,0.000142572,3.947,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=3 top 5%,50,0.0704623,0.00294807,80.068,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=3 top 5%,100,0.0514522,0.00270965,60.4,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=3 top 5%,200,0.0241919,0.00185884,26.879,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=3 top 5%,500,0.00895591,0.000736862,7.193,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=3 top 5%,1000,0.00543602,0.000260031,4.215,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=3 top 5%,2000,0.00424646,9.96316e-05,4.092,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=6 dyadic,50,0.0815434,0.00291106,82.448,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=6 dyadic,100,0.0651502,0.00288226,70.859,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=6 dyadic,200,0.0356238,0.00232714,40.737,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=6 dyadic,500,0.0140736,0.00147938,16.657,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=6 dyadic,1000,0.00389797,0.00055265,5.418,4,0.003232,3
+synthetic_layout,wide tail (top 20%),K=6 dyadic,2000,0.00204821,6.09272e-05,3.613,4,0.003232,3
+synthetic_layout,medium tail (top 5%),Empirical (direct),50,0.131778,0.00390823,137.827,11,0,7
+synthetic_layout,medium tail (top 5%),Empirical (direct),100,0.107933,0.00387115,115.716,9,0,7
+synthetic_layout,medium tail (top 5%),Empirical (direct),200,0.103447,0.00386056,111.717,10,0,7
+synthetic_layout,medium tail (top 5%),Empirical (direct),500,0.0499474,0.00308342,55.844,7,0,7
+synthetic_layout,medium tail (top 5%),Empirical (direct),1000,0.0250559,0.00227888,30.755,7,0,7
+synthetic_layout,medium tail (top 5%),Empirical (direct),2000,0.00687071,0.0011751,12.888,7,0,7
+synthetic_layout,medium tail (top 5%),K=3 equal,50,0.224281,0.0028071,243.561,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=3 equal,100,0.24199,0.00232966,270.397,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=3 equal,200,0.253276,0.0017857,284.936,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=3 equal,500,0.264517,0.00069237,297.938,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=3 equal,1000,0.266355,0,300,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=3 equal,2000,0.266355,0,300,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=5 equal,50,0.178701,0.00371124,192.03,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=5 equal,100,0.182614,0.00380106,203.368,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=5 equal,200,0.194437,0.00367704,218.625,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=5 equal,500,0.215037,0.00328776,242.736,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=5 equal,1000,0.235909,0.00263361,265.758,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=5 equal,2000,0.250157,0.00196092,281.535,300,0.266355,7
+synthetic_layout,medium tail (top 5%),K=3 top 5%,50,0.132989,0.00391583,137.937,7,0.000682675,7
+synthetic_layout,medium tail (top 5%),K=3 top 5%,100,0.12184,0.00395284,129.478,6,0.000682675,7
+synthetic_layout,medium tail (top 5%),K=3 top 5%,200,0.0994632,0.00391304,109.491,6,0.000682675,7
+synthetic_layout,medium tail (top 5%),K=3 top 5%,500,0.068337,0.00354172,76.269,6,0.000682675,7
+synthetic_layout,medium tail (top 5%),K=3 top 5%,1000,0.0474247,0.00308857,54.223,6,0.000682675,7
+synthetic_layout,medium tail (top 5%),K=3 top 5%,2000,0.0195949,0.00205909,25.162,6,0.000682675,7
+synthetic_layout,medium tail (top 5%),K=6 dyadic,50,0.110768,0.00378826,112.733,10,0,7
+synthetic_layout,medium tail (top 5%),K=6 dyadic,100,0.082577,0.00347865,82.919,9,0,7
+synthetic_layout,medium tail (top 5%),K=6 dyadic,200,0.0509384,0.002897,51.357,8,0,7
+synthetic_layout,medium tail (top 5%),K=6 dyadic,500,0.0186482,0.00170996,20.647,7,0,7
+synthetic_layout,medium tail (top 5%),K=6 dyadic,1000,0.0072924,0.000866083,10.911,8,0,7
+synthetic_layout,medium tail (top 5%),K=6 dyadic,2000,0.00215884,0.000128389,7.685,7,0,7
+synthetic_layout,narrow tail (top 1%),Empirical (direct),50,0.145019,0.00282621,174.85,300,0,16
+synthetic_layout,narrow tail (top 1%),Empirical (direct),100,0.12818,0.00314479,167.318,300,0,16
+synthetic_layout,narrow tail (top 1%),Empirical (direct),200,0.106908,0.00322367,143.641,30,0,16
+synthetic_layout,narrow tail (top 1%),Empirical (direct),500,0.0617131,0.00277506,86.519,20,0,16
+synthetic_layout,narrow tail (top 1%),Empirical (direct),1000,0.0359946,0.00215173,54.629,17,0,16
+synthetic_layout,narrow tail (top 1%),Empirical (direct),2000,0.0151553,0.00135793,30.493,16,0,16
+synthetic_layout,narrow tail (top 1%),K=3 equal,50,0.197757,0.00165106,255.474,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 equal,100,0.206773,0.00133861,279.282,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 equal,200,0.21287,0.000968235,291.445,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 equal,500,0.21758,0.000327109,299.117,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 equal,1000,0.218146,2.63313e-18,300,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 equal,2000,0.218146,2.63313e-18,300,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=5 equal,50,0.165312,0.00251814,203.049,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=5 equal,100,0.176846,0.00244428,233.165,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=5 equal,200,0.180326,0.00245761,243.463,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=5 equal,500,0.202214,0.00174717,277.609,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=5 equal,1000,0.211162,0.00119592,290.439,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=5 equal,2000,0.21707,0.000480038,298.56,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 top 5%,50,0.151283,0.00268715,180.367,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 top 5%,100,0.160615,0.00269453,205.948,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 top 5%,200,0.161849,0.0027555,212.94,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 top 5%,500,0.179609,0.00247574,243.117,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 top 5%,1000,0.19537,0.00202261,267.365,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=3 top 5%,2000,0.205328,0.00157794,281.987,300,0.218146,16
+synthetic_layout,narrow tail (top 1%),K=6 dyadic,50,0.122451,0.00303792,147.83,26,0.00299762,16
+synthetic_layout,narrow tail (top 1%),K=6 dyadic,100,0.108223,0.0031792,142.41,32,0.00299762,16
+synthetic_layout,narrow tail (top 1%),K=6 dyadic,200,0.09519,0.00318166,129.101,26,0.00299762,16
+synthetic_layout,narrow tail (top 1%),K=6 dyadic,500,0.0828056,0.0031488,117.395,25,0.00299762,16
+synthetic_layout,narrow tail (top 1%),K=6 dyadic,1000,0.0751072,0.00309693,109.495,25,0.00299762,16
+synthetic_layout,narrow tail (top 1%),K=6 dyadic,2000,0.0672375,0.00303332,100.669,22,0.00299762,16

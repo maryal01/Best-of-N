@@ -1,0 +1,13 @@
+experiment,setting,method,n,mean_regret,std_err,mean_N_hat,median_N_hat,floor,best_N
+synthetic_k3,top level p3 = 0.10,plug-in,50,0.0275907,0.0018659,23.404,4,,4
+synthetic_k3,top level p3 = 0.10,plug-in,100,0.0101514,0.000983417,7.953,4,,4
+synthetic_k3,top level p3 = 0.10,plug-in,500,0.00109514,6.60237e-05,3.667,4,,4
+synthetic_k3,top level p3 = 0.10,plug-in,1000,0.000791034,3.96351e-05,3.658,4,,4
+synthetic_k3,top level p3 = 0.03,plug-in,50,0.124601,0.00487703,111.982,6,,5
+synthetic_k3,top level p3 = 0.03,plug-in,100,0.0506592,0.0035574,46.758,5,,5
+synthetic_k3,top level p3 = 0.03,plug-in,500,0.00320784,0.000659112,6.431,5,,5
+synthetic_k3,top level p3 = 0.03,plug-in,1000,0.000938967,5.36307e-05,5.17,5,,5
+synthetic_k3,top level p3 = 0.01,plug-in,50,0.250974,0.00485021,213.832,300,,7
+synthetic_k3,top level p3 = 0.01,plug-in,100,0.187998,0.0054512,162.531,300,,7
+synthetic_k3,top level p3 = 0.01,plug-in,500,0.02145,0.00257364,23.86,7,,7
+synthetic_k3,top level p3 = 0.01,plug-in,1000,0.00347334,0.000983573,9.085,7,,7

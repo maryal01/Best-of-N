@@ -1,0 +1,21 @@
+experiment,setting,method,n,mean_regret,std_err,mean_N_hat,median_N_hat,floor,best_N
+calibration,math500_reward-model-deberta-v3-large-v2,K=3 equal,10,0.0105486,0.000376708,29.2,2.5,0.00042206,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=3 equal,25,0.00927239,0.000365572,24.516,2,0.00042206,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=3 equal,50,0.00788728,0.00033958,19.458,2,0.00042206,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=3 equal,100,0.00629033,0.000311763,13.695,2,0.00042206,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=5 equal,10,0.0106935,0.000451005,40.218,2,4.41768e-06,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=5 equal,25,0.00819863,0.000407647,28.895,2,4.41768e-06,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=5 equal,50,0.00623083,0.000365122,20.294,2,4.41768e-06,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=5 equal,100,0.00418438,0.000292912,11.928,2,4.41768e-06,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=3 top 5%,10,0.0153365,0.000669464,69.574,3,0.000487553,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=3 top 5%,25,0.0104174,0.000557364,42.776,2,0.000487553,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=3 top 5%,50,0.00705466,0.000443843,23.884,2,0.000487553,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=3 top 5%,100,0.00445847,0.000311171,10.82,2,0.000487553,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=6 dyadic,10,0.0155739,0.000643317,65.953,3,0.000445708,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=6 dyadic,25,0.0115257,0.000579748,46.118,2,0.000445708,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=6 dyadic,50,0.0088809,0.000524721,32.631,2,0.000445708,2
+calibration,math500_reward-model-deberta-v3-large-v2,K=6 dyadic,100,0.00483972,0.000349888,12.725,2,0.000445708,2
+calibration,math500_reward-model-deberta-v3-large-v2,Empirical (direct),10,0.0170318,0.000632638,69.713,4,0,2
+calibration,math500_reward-model-deberta-v3-large-v2,Empirical (direct),25,0.011205,0.000549887,40.658,2,0,2
+calibration,math500_reward-model-deberta-v3-large-v2,Empirical (direct),50,0.00695459,0.000436577,21.455,2,0,2
+calibration,math500_reward-model-deberta-v3-large-v2,Empirical (direct),100,0.0032536,0.000279849,7.549,2,0,2
