@@ -29,8 +29,10 @@ Each experiment has its code in `experiments/` (or the repo root for the data pi
 ## Next
 
 1. ~~Replicate the MATH-500 + DeBERTa peak on new questions~~ **Done, replicated** (experiment 12): the pre-registered decline N=2 to N=256 on 3,000 new questions is 0.0357, 95% interval [0.026, 0.046].
-2. Write the final report from this page (figures: `docs/*.png`).
-3. Optional: a finer dyadic ladder for very narrow tails (1/64, 1/128, ...); shrinkage or a prior on `m_hat` for very small calibration sets.
+2. **Look at the two weakest PPE pairs beyond N = 32 (running).** Own generation on the distinct PPE questions (GPQA 303, MMLU-Pro 500): Qwen2.5-7B-Instruct, 256 answers per question, temperature 0.8, top-p 0.95, at most 1024 tokens, the PPE prompt as the user message; correct = extracted letter equals the gold letter. Scored with InternLM-2-1.8B and Skywork-Reward-Llama-3.1-8B (`experiments/ppe/generate_mc.py`, `score_generated_mc.py`; tables `results/gen_{gpqa,mmlupro}_<scorer>.csv`). The generator differs from the PPE ones (open Qwen instead of gemma, gpt-4o-mini, Llama, claude), so the peak may move.
+   **Pre-registered before any answer or score exists:** primary tests, accuracy at N0 = 8 (the selection-free N chosen on PPE) minus accuracy at N = 256, 95% bootstrap interval over questions, for (i) MMLU-Pro + InternLM, (ii) GPQA + Skywork-Llama, (iii) both pooled (questions of the two datasets resampled jointly); a pair shows over-optimization if the lower bound is above 0. Secondary: N0 = 8 vs N = 32 (comparable with PPE), best N and shape of the curves, calibration sweep if a peak is present. Controls (flat or monotone on PPE, expected no decline): MMLU-Pro + Skywork-Llama and GPQA + InternLM.
+3. Write the final report from this page (figures: `docs/*.png`).
+4. Optional: a finer dyadic ladder for very narrow tails (1/64, 1/128, ...); shrinkage or a prior on `m_hat` for very small calibration sets.
 
 ## Known pitfalls
 
