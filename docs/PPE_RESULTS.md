@@ -42,6 +42,36 @@ decline = accuracy at N0 minus accuracy at N=32; 95% bootstrap intervals over di
 - **Follow-up on more questions:** the same MATH + InternLM pair on our 3,000 held-out MATH questions (stronger generator, N up to 256) shows the same shape with a smaller effect (0.008 by N=256, pre-registered test borderline): see [`REAL_CURVES_RESULTS.md`](REAL_CURVES_RESULTS.md).
 - Consequence for the project: the stake of choosing N well in these settings is small (at most about 0.02 to 0.03 accuracy); the clear effect is the weak DeBERTa scorer on MATH (-0.049 on MATH-500, replicated on 3,000 questions: -0.036).
 
+## Beyond N = 32: own generation (Qwen2.5-7B-Instruct, 256 answers per question)
+
+The PPE tables stop at N = 32 (32 answers per question). To see what happens beyond, we generated 256 answers per question ourselves for the distinct PPE questions of the two weakest pairs (GPQA 303, MMLU-Pro 500) and scored them with the same reward models. Code: [`generate_mc.py`](../experiments/ppe/generate_mc.py), [`score_generated_mc.py`](../experiments/ppe/score_generated_mc.py), [`analyze_generated_mc.py`](../experiments/ppe/analyze_generated_mc.py); tables `results/gen_gpqa_<scorer>.csv`, `results/gen_mmlupro_<scorer>.csv`.
+
+- **Setup.** The PPE prompt of each question as the user message ("... finish your answer with 'the answer is (X)'"), Qwen2.5-7B-Instruct with vLLM, temperature 0.8, top-p 0.95, at most 1,024 tokens, 256 answers per question. Correct = the extracted letter equals the gold letter (last "answer is (X)", else "Answer: X", else the last standalone capital letter); the 0.7% to 3.3% of answers without a letter (mostly cut at 1,024 tokens) count as wrong. Mean accuracy: GPQA 0.34, MMLU-Pro 0.54. Scorers: InternLM-2-1.8B and Skywork-Reward-Llama-3.1-8B (v0.1), on the PPE prompt and the answer. One row per distinct question, so no question is repeated.
+- **The generator is not the one of PPE** (open Qwen2.5-7B-Instruct instead of gemma-2-9b, gpt-4o-mini, Llama-3-8B and claude-3-haiku), so a peak may move or disappear.
+- **Pre-registered before any answer or score existed** (commit `df8721a`): primary test = accuracy at N0 = 8 (the selection-free N from PPE) minus accuracy at N = 256 for MMLU-Pro + InternLM, GPQA + Skywork-Llama and both pooled; a pair shows over-optimization if the lower bound of the 95% bootstrap interval is above 0. Secondary: N0 = 8 vs N = 32. Controls (flat or monotone on PPE): MMLU-Pro + Skywork-Llama, GPQA + InternLM.
+
+Exact accuracy of the kept answer (N answers drawn without replacement from the 256), every question counted once:
+
+| Dataset + scorer | Role | Questions | N=1 | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | Best N (acc) | Rank profile: top-1 / 2-4 / 5-16 / 17-64 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MMLU-Pro + InternLM-2-1.8B | primary | 500 | 0.543 | 0.561 | 0.569 | 0.572 | 0.574 | 0.576 | 0.576 | 0.577 | 0.594 | 256 (0.594) | 0.594 / 0.566 / 0.576 / 0.570 |
+| GPQA + Skywork-Llama-8B | primary | 303 | 0.341 | 0.361 | 0.376 | 0.388 | 0.397 | 0.404 | 0.409 | 0.419 | 0.442 | 256 (0.442) | 0.442 / 0.399 / 0.401 / 0.377 |
+| MMLU-Pro + Skywork-Llama-8B | control | 500 | 0.543 | 0.582 | 0.608 | 0.623 | 0.633 | 0.640 | 0.647 | 0.651 | 0.649 | 145 (0.651) | 0.649 / 0.653 / 0.630 / 0.614 |
+| GPQA + InternLM-2-1.8B | control | 303 | 0.341 | 0.350 | 0.353 | 0.352 | 0.350 | 0.349 | 0.348 | 0.350 | 0.353 | 256 (0.353) | 0.353 / 0.351 / 0.351 / 0.354 |
+
+Tests (decline = accuracy at N0 minus accuracy at the later N; **a negative value means accuracy rises**; the script labels a result "significant" only when the lower bound is above 0, i.e. a significant decline):
+
+| Test | MMLU-Pro + InternLM | GPQA + Skywork-Llama | Pooled |
+|---|---|---|---|
+| **Primary:** N=8 to N=256 | -0.0218 [-0.052, +0.009] | -0.0542 [-0.094, -0.015] | -0.0340 [-0.058, -0.010] |
+| Secondary: N=8 to N=32 | -0.0035 [-0.012, +0.005] | -0.0159 [-0.026, -0.006] | |
+| Control N=8 to N=256: MMLU-Pro + Skywork-Llama | -0.0260 [-0.052, -0.000] | | |
+| Control N=8 to N=256: GPQA + InternLM | | -0.0012 [-0.040, +0.037] | |
+
+- **No over-optimization up to N = 256 with our generator.** The pre-registered criterion (lower bound above 0) is met by no table. For both primary pairs accuracy keeps rising to N = 256 (MMLU-Pro 0.543 to 0.594, GPQA 0.341 to 0.442; GPQA's rise is significant), and the top-ranked answer is the most accurate rank group. The controls are flat (GPQA + InternLM) or plateau after N of about 100 (MMLU-Pro + Skywork-Llama: 0.651 at N=128, 0.649 at N=256).
+- **The PPE peak (N of 7 to 13) does not reappear with our generator beyond N = 32.** It may depend on the generators of PPE (their answer style), or on that data; we do not refute it for those tables, we only find no decline for the same pairs on our own answers. This agrees with our other results: where we have a decline, it is with the weakest scorer (DeBERTa on MATH), not with these pairs.
+- The small jump at N = 256 (MMLU-Pro + InternLM 0.577 at N = 128 to 0.594) is the exact top-1 accuracy: with N = 256 the best-scored answer of all 256 is always kept.
+
 ## Calibration sweep (K-level model vs direct empirical)
 
 Same procedure as [`CALIBRATION_SWEEP_RESULTS.md`](CALIBRATION_SWEEP_RESULTS.md): 80% of the distinct questions as eval, 20% pool, up to 100 calibration questions (the pools have 86, 100 and 61 questions), 1000 splits, one random row per question; mean regret (accuracy lost vs the real best N on the eval questions).

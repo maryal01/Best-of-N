@@ -57,6 +57,8 @@ Fixed `m = (0.2, 0.7, 0.3)`, three regimes of the rare top level, 1,000 random c
 | **MATH held-out + DeBERTa (replication)** | **3** | 0.758 / 0.764 / 0.728 | **pre-registered N=2 to 256: 0.0357 [0.026, 0.046]** |
 | MATH held-out (3,000) + Skywork-0.6B, ours | 29 | 0.758 / 0.814 / 0.810 | pre-registered N=64 to 256: 0.0024 [-0.003, 0.008] |
 | MATH held-out (3,000) + Skywork-0.6B, Manish's run | 24 | 0.758 / 0.812 / 0.808 | 0.0028 [-0.003, 0.009] |
+| Own generation, MMLU-Pro + InternLM-2-1.8B (500 questions, N <= 256) | 256 | 0.543 / 0.594 / 0.594 | pre-registered N=8 to 256: -0.022 [-0.052, +0.009] (accuracy rises, no decline) |
+| Own generation, GPQA + Skywork-Llama-3.1-8B (303 questions, N <= 256) | 256 | 0.341 / 0.442 / 0.442 | -0.054 [-0.094, -0.015] (accuracy rises) |
 | MATH held-out + InternLM-2-1.8B | 15 | 0.758 / 0.783 / 0.776 | pre-registered N=11 to 256: 0.0077 [-0.0004, 0.0158] |
 | PPE MATH + InternLM-2-1.8B (430 questions, N <= 32) | 7 | 0.346 / 0.397 / 0.371 | 0.026 [-0.006, 0.057] |
 | PPE MMLU-Pro + InternLM-2-1.8B (500 questions) | 13 | 0.477 / 0.518 / 0.500 | 0.018 [-0.005, 0.042] |
@@ -104,12 +106,12 @@ World with a continuous score and an over-optimized tail covering the top 20%, 5
 
 ## 4. Discussion
 
-1. **When does more sampling hurt?** With a weak scorer (DeBERTa on MATH) clearly; with the reasoning-benchmark pairs of Khalaf et al. by about 0.01 to 0.03, with borderline significance when pooled; with strong scorers hardly measurably. The effect is largest when the scorer is weak and the questions are hard.
+1. **When does more sampling hurt?** With a weak scorer (DeBERTa on MATH) clearly; with the reasoning-benchmark pairs of Khalaf et al. by about 0.01 to 0.03 on the pre-generated PPE answers (borderline when pooled), but not with our own generation of the same questions, where accuracy keeps rising to N = 256 (pre-registered test); with strong scorers hardly measurably. The effect is largest when the scorer is weak and the questions are hard.
 2. **Estimating the best N from little data is hard exactly when the harmful part of the scores is rare:** it is missed in small samples, and the estimate then runs to the largest N.
 3. **The model is useful, but its levels matter more than its K.** It must resolve the part of the score distribution that BoN looks at (the top 1/N). A rule that does so without knowing the tail width (dyadic levels) removes most of the floor.
 4. **Honest framing:** over-optimization effects are small in most real settings and often need pooling to be significant; the contribution is the finite-data analysis and the layout result, not a claim that reward hacking is large.
 
-**Limitations.** One generator family per setting (the PPE rows mix four generators and repeat questions); discrete correctness (0/1); rank levels need many answers per question (the top 3% of 32 answers is one answer); calibration questions share their 256 answers, so the effective sample size is smaller than the number of answers; the dyadic layout was proposed after seeing that coarse levels fail on the PPE tables (a post hoc but generic rule, tested afterwards on independent synthetic worlds); declines are mostly not significant by themselves.
+**Limitations.** One generator family per setting (the PPE rows mix four generators and repeat questions; our own PPE extension uses a single open generator, Qwen2.5-7B-Instruct, and finds no peak, so the PPE peaks may depend on the PPE generators); discrete correctness (0/1); rank levels need many answers per question (the top 3% of 32 answers is one answer); calibration questions share their 256 answers, so the effective sample size is smaller than the number of answers; the dyadic layout was proposed after seeing that coarse levels fail on the PPE tables (a post hoc but generic rule, tested afterwards on independent synthetic worlds); declines are mostly not significant by themselves.
 
 ## 5. Replication of the MATH-500 + DeBERTa peak
 
