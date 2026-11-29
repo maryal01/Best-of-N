@@ -25,7 +25,8 @@ Estimation: plug-in `p_hat_j`, `m_hat_j` from calibration data, `N_hat = argmax 
 | `initialize_experiment.py` | generate 256 answers/question (Qwen2.5-Math-1.5B-Instruct, vLLM), grade, score. Env vars: `DATASET` (gsm8k/math500/math), `START/END`, `SCORERS`, `ANSWERS` (cache), `SCORE_TOKEN_BUDGET` |
 | `scoring.py` | batched reward-model scoring (checked against one-at-a-time scoring by `jobs/check_batched_scoring.py`) |
 | `run_experiment.py` | real accuracy curve and bootstrap test of the decline after the best N |
-| `experiments/synthetic/`, `experiments/real_data/` | code of the finite-data experiments |
+| `experiments/synthetic/`, `experiments/real_data/`, `experiments/ppe/`, `experiments/coding/`, `experiments/rescore/` | code of the experiments; the sweep and simulation scripts save their numbers to `results/sweeps/` (format: `experiments/sweep_io.py`) |
+| `experiments/figures/` | `make_summary_figure.py`: the 4-panel regret figure, read from `results/sweeps/` (no hand-typed numbers) |
 | `jobs/` | environment setup and chunk runners (Slurm array job and a plain-bash runner); usage is in each script's header |
 | `docs/` | experiment index and results write-ups with figures |
 | `results/`, `table.csv` | tables `question_id,score,correct`, 256 rows per question (GSM8K 1319 q; MATH-500 500 q with Skywork-0.6B and DeBERTa) |

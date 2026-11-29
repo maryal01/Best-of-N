@@ -23,6 +23,10 @@ The two held-out files are two valid samples of the same experiment (same questi
 scorer; different random generations and hardware). They agree (best N 24 vs 29, no significant decline after N=64
 in either), neither is "the correct one"; see `docs/REAL_CURVES_RESULTS.md`.
 
+## Sweep and simulation numbers (`results/sweeps/`)
+
+The calibration sweep and the synthetic simulations write the numbers behind their figures to `results/sweeps/<name>.csv` (one row per method and calibration size: mean regret, standard error, mean and median `N_hat`, floor, best N; format in `experiments/sweep_io.py`). They are deterministic (fixed seeds); rerun the sweeps with the same table order to get the documented numbers. Figures are rebuilt from these files, nothing is typed in by hand: `python experiments/figures/make_summary_figure.py` writes `docs/regret_summary.pdf` / `.png`.
+
 Raw chunk outputs (`*_part<k>.csv`, 100 questions each) are intermediate results of the chunked jobs. They are not
 tracked (`.gitignore`); the chunked jobs write them locally and the job header shows how to merge them
 (`head -n 1` of one part, then `tail -n +2` of all parts). They can also be recovered from a merged table by

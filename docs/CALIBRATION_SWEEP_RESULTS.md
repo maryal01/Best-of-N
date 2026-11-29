@@ -132,14 +132,14 @@ Held-out MATH (paired difference, layout minus empirical; 10 / 25 / 50 / 100 / 2
 
 ## A layout that resolves the top tail: K=6 dyadic
 
-Added after the PPE tables ([`PPE_RESULTS.md`](PPE_RESULTS.md)), where coarse equal-mass levels missed a peak at the top 5-10% of the scores. Level masses halve towards the top (bottom 50%, 25%, 12.5%, 6.25%, 3.1%, 3.1%), one level per power of two N. Mean regret, 10 / 25 / 50 / 100 calibration questions (empirical method in brackets):
+Added after the PPE tables ([`PPE_RESULTS.md`](PPE_RESULTS.md)), where coarse equal-mass levels missed a peak at the top 5-10% of the scores. Level masses halve towards the top (bottom 50%, 25%, 12.5%, 6.25%, 3.1%, 3.1%), one level per power of two N. Mean regret for every calibration size of the table (the sizes are listed in the second column; the pool of GSM8K has 264 questions, the pools of the MATH-500 tables 100):
 
-| Table | K=6 dyadic | Empirical | Floor of dyadic |
-|---|---|---|---|
-| MATH-500 + DeBERTa (N*=2) | 0.0156 / 0.0115 / 0.0089 / 0.0048 | 0.0170 / 0.0112 / 0.0070 / 0.0033 | 0.0004 |
-| MATH-500 + Skywork (N*=70) | 0.0138 / 0.0111 / 0.0100 / 0.0100 | 0.0122 / 0.0088 / 0.0067 / 0.0054 | 0.0118 |
-| GSM8K + Skywork (N*=256) | 0.0087 / 0.0062 / 0.0048 / 0.0039 | 0.0072 / 0.0058 / 0.0045 / 0.0039 | 0.0001 |
-| MATH held-out (ours) + Skywork (N*=29) | 0.0067 / 0.0040 / 0.0029 / 0.0025 | 0.0065 / 0.0043 / 0.0033 / 0.0028 | 0.0011 |
+| Table | Calibration questions | K=6 dyadic | Empirical | Floor of dyadic |
+|---|---|---|---|---|
+| MATH-500 + DeBERTa (N*=2) | 10 / 25 / 50 / 100 | 0.0156 / 0.0115 / 0.0089 / 0.0048 | 0.0170 / 0.0112 / 0.0070 / 0.0033 | 0.0004 |
+| MATH-500 + Skywork (N*=70) | 10 / 25 / 50 / 100 | 0.0138 / 0.0111 / 0.0100 / 0.0100 | 0.0122 / 0.0088 / 0.0067 / 0.0054 | 0.0118 |
+| GSM8K + Skywork (N*=256) | 10 / 25 / 50 / 100 / 200 | 0.0087 / 0.0062 / 0.0048 / 0.0039 / 0.0029 | 0.0072 / 0.0058 / 0.0045 / 0.0039 / 0.0030 | 0.0001 |
+| MATH held-out (ours) + Skywork (N*=29) | 10 / 25 / 50 / 100 / 200 / 400 / 600 | 0.0067 / 0.0040 / 0.0029 / 0.0025 / 0.0023 / 0.0020 / 0.0020 | 0.0065 / 0.0043 / 0.0033 / 0.0028 / 0.0025 / 0.0023 / 0.0021 | 0.0011 |
 
 On these tables the dyadic layout behaves about like the empirical method (better with few calibration questions in some, slightly worse with more on MATH-500 + Skywork, whose floor is 0.0118). Its advantage is on tables with a peak in the top tail, where equal-mass layouts fail.
 
