@@ -4,7 +4,7 @@ Baris Sarper Tezcan, Merve Rabia Barin, Manish Aryal · CS578 Statistical Machin
 
 ## Abstract
 
-Best-of-N (BoN) samples N answers, scores them with an imperfect verifier and keeps the best-scored one. If the verifier is imperfect, accuracy can first rise and then fall as N grows (reward over-optimization), so there is an optimal N. We study how well this optimal N can be estimated from a finite calibration set that has verifier scores and true correctness. We use a discrete K-level verifier model with an exact formula for the accuracy of BoN, estimate its parameters from calibration data, and measure the **regret** of the estimated N against the true optimum. In synthetic worlds a rare, harmful top score level is often missed in small samples, which sends the estimate to the largest N and costs up to 0.25 accuracy. On real data (GSM8K, MATH, MATH-500, PPE benchmarks and code, 6 reward models), over-optimization exists but is usually small (about 0.01 to 0.05 accuracy), clearly significant only with the weakest scorer (a pre-registered replication on 3,000 new questions confirms it) and otherwise only when pooled. The K-level model beats a direct empirical estimate when there are very few calibration questions, **provided its levels resolve the top tail of the scores**; equal-mass levels fail there, and a "dyadic" layout (one level per power of two N) matches the empirical method.
+Best-of-N (BoN) samples N answers, scores them with an imperfect verifier and keeps the best-scored one. If the verifier is imperfect, accuracy can first rise and then fall as N grows (reward over-optimization), so there is an optimal N. We study how well this optimal N can be estimated from a finite calibration set that has verifier scores and true correctness. We use a discrete K-level verifier model with an exact formula for the accuracy of BoN, estimate its parameters from calibration data, and measure the **regret** of the estimated N against the true optimum. In synthetic worlds a rare, harmful top score level is often missed in small samples, which sends the estimate to the largest N and costs up to 0.25 accuracy. On real data (GSM8K, MATH, MATH-500, PPE benchmarks and code, 6 reward models), over-optimization exists but is usually small (about 0.01 to 0.05 accuracy), clearly significant only with the weakest scorer (a pre-registered replication on 3,000 new questions confirms it) and otherwise at most borderline when pooled. The K-level model beats a direct empirical estimate when there are very few calibration questions, **provided its levels resolve the top tail of the scores**; equal-mass levels fail there, and a "dyadic" layout (one level per power of two N) matches the empirical method.
 
 ## 1. Question and model
 
@@ -25,7 +25,7 @@ For K = 3 this is `m_3 + (m_2 - m_3) a^N + (m_1 - m_2) b^N` with `a = p_1 + p_2`
 | GSM8K | 1,319 x 256 | Qwen2.5-Math-1.5B-Instruct (T=0.8, top-p 0.95); Skywork-Reward-V2-Qwen3-0.6B |
 | MATH-500 | 500 x 256 | same generator; Skywork-0.6B and DeBERTa (OpenAssistant reward-model-deberta-v3-large-v2, weakest) |
 | MATH held-out | 3,000 x 256 (two independent runs: ours and Manish's) | same; Skywork-0.6B, re-scored with InternLM-2-1.8B |
-| PPE Best-of-K | MATH, MMLU-Pro, GPQA: 512 x 32 each, four generators | InternLM-2-1.8B, Skywork-Reward-Llama-3.1-8B (the pairs of Khalaf et al.) |
+| PPE Best-of-K | MATH, MMLU-Pro, GPQA: 512 rows x 32 each (430 / 500 / 303 distinct questions), four generators | InternLM-2-1.8B, Skywork-Reward-Llama-3.1-8B (the pairs of Khalaf et al.) |
 | Code (own generation) | HumanEval+ 164 x 256, MBPP+ 378 x 256 | Qwen2.5-Coder-1.5B-Instruct; EvalPlus base + plus tests in a sandbox; 6 reward models |
 
 Correctness: number match (GSM8K), symbolic comparison with `math_verify` (MATH), unit tests (code). Details of every table: `results/README.md`.
@@ -58,13 +58,13 @@ Fixed `m = (0.2, 0.7, 0.3)`, three regimes of the rare top level, 1,000 random c
 | MATH held-out (3,000) + Skywork-0.6B, ours | 29 | 0.758 / 0.814 / 0.810 | pre-registered N=64 to 256: 0.0024 [-0.003, 0.008] |
 | MATH held-out (3,000) + Skywork-0.6B, Manish's run | 24 | 0.758 / 0.812 / 0.808 | 0.0028 [-0.003, 0.009] |
 | MATH held-out + InternLM-2-1.8B | 15 | 0.758 / 0.783 / 0.776 | pre-registered N=11 to 256: 0.0077 [-0.0004, 0.0158] |
-| PPE MATH + InternLM-2-1.8B (N <= 32) | 7 | 0.344 / 0.392 / 0.369 | 0.023 [-0.007, 0.053] |
-| PPE MMLU-Pro + InternLM-2-1.8B | 13 | 0.476 / 0.520 / 0.502 | 0.019 [-0.004, 0.041] |
-| PPE GPQA + Skywork-Llama-3.1-8B | 10 | 0.406 / 0.453 / 0.430 | 0.023 [-0.003, 0.049] |
+| PPE MATH + InternLM-2-1.8B (430 questions, N <= 32) | 7 | 0.346 / 0.397 / 0.371 | 0.026 [-0.006, 0.057] |
+| PPE MMLU-Pro + InternLM-2-1.8B (500 questions) | 13 | 0.477 / 0.518 / 0.500 | 0.018 [-0.005, 0.042] |
+| PPE GPQA + Skywork-Llama-3.1-8B (303 questions) | 12 | 0.405 / 0.458 / 0.448 | 0.009 [-0.016, 0.034] |
 | Code (HumanEval+, MBPP+), 6 scorers, N <= 256 | 26 to 256 (DeBERTa: 2, uninformative) | rising, flat after N of about 30 to 100 | pooled N=32 to 256: no scorer significant (CodeScaler +0.006 [-0.013, 0.025]) |
 
 - **A clear, significant peak only with the weakest scorer** (MATH-500 + DeBERTa). It **replicates on 3,000 new questions** (pre-registered test, section 5).
-- **The three pairs of Khalaf et al. all rise and fall within N <= 32**, but each decline alone is not significant (512 questions; about 1,600 to 3,000 would be needed). Pooled over the three pairs, with N chosen on the other pairs, the decline is **+0.020, 95% CI [+0.004, +0.035]** ([`PPE_RESULTS.md`](PPE_RESULTS.md)).
+- **The three pairs of Khalaf et al. all rise and fall within N <= 32** (GPQA only slightly: 0.009), but no decline is significant alone (430, 500 and 303 distinct questions; about 1,300 to 9,500 would be needed). Pooled over the three pairs, counting every distinct question once and choosing N on the other pairs, the decline is **+0.016, 95% CI [-0.0001, +0.033]: borderline**; with N = 8 fixed it is +0.018 [+0.0002, +0.035] ([`PPE_RESULTS.md`](PPE_RESULTS.md)). The PPE tables have 512 rows but repeat questions (MATH 430, MMLU-Pro 500, GPQA 303 distinct); an earlier version of this analysis counted rows and found a clearer effect.
 - **Strong scorers show no measurable over-optimization:** Skywork on MATH and GSM8K (two independent runs agree), and six reward models on code up to N = 256 ([`CODING_RESULTS.md`](CODING_RESULTS.md)). On the same 3,000 answers the weaker scorer (InternLM) falls more than Skywork (0.0077 vs 0.0014), as expected, but the difference is not significant.
 - **The stakes are small:** choosing a wrong N costs at most about 0.02 to 0.05 accuracy in these settings.
 
@@ -88,8 +88,8 @@ Split the questions 80% (truth) / 20% (calibration pool), use the first n questi
 ![PPE sweep](ppe_sweep.png)
 
 - **With very few calibration questions (10 to 25) the K-level model beats the empirical method** (MATH-500 + DeBERTa: 0.0105 vs 0.0170 at n = 10): pooling answers into a few levels smooths a noisy argmax. With more data the empirical method catches up (n = 100: 0.0033 vs 0.0042 to 0.0063).
-- **Equal-mass levels fail on tables with a peak** when their top level is wider than the tail where accuracy falls (PPE: regret 0.017 to 0.023, equal to the loss from always using N = 32), because they merge the harmful tail into a level that looks good.
-- **The dyadic layout** (bottom 50%, 25%, 12.5%, 6.25%, 3.1%, 3.1%: one level per power of two N) has a floor of 0.0006 to 0.0008 on the peaked PPE tables and is on par with the empirical method.
+- **Equal-mass levels fail on tables with a peak** when their top level is wider than the tail where accuracy falls (PPE MATH and MMLU-Pro: floors 0.016 to 0.026, the loss from always using N = 32), because they merge the harmful tail into a level that looks good.
+- **The dyadic layout** (bottom 50%, 25%, 12.5%, 6.25%, 3.1%, 3.1%: one level per power of two N) has a floor of 0.0005 to 0.0007 on the two peaked PPE tables (MATH, MMLU-Pro) and is on par with the empirical method (slightly better on MATH, 0.0111 vs 0.0121 at n = 50; slightly worse on MMLU-Pro, 0.0110 vs 0.0094 at n = 100).
 
 ### 3.4 Synthetic test of the layout
 
@@ -99,12 +99,12 @@ World with a continuous score and an over-optimized tail covering the top 20%, 5
 
 ## 4. Discussion
 
-1. **When does more sampling hurt?** With a weak scorer (DeBERTa on MATH) clearly; with the reasoning-benchmark pairs of Khalaf et al. by about 0.02 on average; with strong scorers hardly measurably. The effect is largest when the scorer is weak and the questions are hard.
+1. **When does more sampling hurt?** With a weak scorer (DeBERTa on MATH) clearly; with the reasoning-benchmark pairs of Khalaf et al. by about 0.01 to 0.03, with borderline significance when pooled; with strong scorers hardly measurably. The effect is largest when the scorer is weak and the questions are hard.
 2. **Estimating the best N from little data is hard exactly when the harmful part of the scores is rare:** it is missed in small samples, and the estimate then runs to the largest N.
 3. **The model is useful, but its levels matter more than its K.** It must resolve the part of the score distribution that BoN looks at (the top 1/N). A rule that does so without knowing the tail width (dyadic levels) removes most of the floor.
 4. **Honest framing:** over-optimization effects are small in most real settings and often need pooling to be significant; the contribution is the finite-data analysis and the layout result, not a claim that reward hacking is large.
 
-**Limitations.** One generator family per setting; discrete correctness (0/1); rank levels need many answers per question (the top 3% of 32 answers is one answer); calibration questions share their 256 answers, so the effective sample size is smaller than the number of answers; the dyadic layout was proposed after seeing that coarse levels fail on the PPE tables (a post hoc but generic rule, tested afterwards on independent synthetic worlds); declines are mostly not significant by themselves.
+**Limitations.** One generator family per setting (the PPE rows mix four generators and repeat questions); discrete correctness (0/1); rank levels need many answers per question (the top 3% of 32 answers is one answer); calibration questions share their 256 answers, so the effective sample size is smaller than the number of answers; the dyadic layout was proposed after seeing that coarse levels fail on the PPE tables (a post hoc but generic rule, tested afterwards on independent synthetic worlds); declines are mostly not significant by themselves.
 
 ## 5. Replication of the MATH-500 + DeBERTa peak
 

@@ -17,7 +17,9 @@ whole EVAL set (i.e. with unlimited calibration data). It is the floor that more
 Run from the repo root:  python experiments/real_data/calibration_sweep.py results/math500_reward-model-deberta-v3-large-v2.csv [more tables ...]
 Writes docs/calibration_sweep.png and prints one table per input.
 """
+import csv
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -100,8 +102,25 @@ def paired_difference_row(by_size, empirical, sizes):
     return " | ".join(f"{c:>16}" for c in cells)
 
 
+def one_row_per_question(path, questions):
+    """
+    PPE tables: the same question can appear in several rows (answered by different generators: MATH 430 distinct questions
+    in 512 rows, MMLU-Pro 500, GPQA 303). Keep one random row per distinct question, so that a question cannot be in the
+    calibration and in the eval part at the same time. Other tables are returned unchanged.
+    """
+    m = re.match(r"(ppe_[^_]+)_", Path(path).stem)
+    groups_file = Path(path).with_name(f"{m.group(1)}_groups.csv") if m else None
+    if groups_file is None or not groups_file.exists():
+        return questions
+    group = np.array([int(r["group"]) for r in csv.DictReader(open(groups_file))])
+    pick = np.random.default_rng(1)                       # separate generator: the splits below are unaffected
+    keep = [pick.choice(np.flatnonzero(group == g)) for g in range(group.max() + 1)]
+    print(f"{path}: {len(questions)} rows -> {len(keep)} distinct questions (one random row each)")
+    return [questions[i] for i in keep]
+
+
 def sweep_table(path):
-    questions = load_questions(path)
+    questions = one_row_per_question(path, load_questions(path))
     n_max = min(len(s) for s, _ in questions)
     sorted_correct = np.array([sort_by_score(s, c) for s, c in questions])   # (Q, L)
     Q = len(questions)
