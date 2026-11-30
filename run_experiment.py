@@ -7,12 +7,12 @@ import numpy as np
 
 rng = np.random.default_rng(0)
 
-# python run_experiment.py                     -> table.csv, plot in accuracy_curve.png
+# python run_experiment.py                     -> results/gsm8k_skywork.csv, plot in results/gsm8k_skywork_accuracy_curve.png
 # python run_experiment.py results/x.csv       -> that table, plot in results/x_accuracy_curve.png
 # python run_experiment.py results/x.csv 64    -> also test the decline from N=64 (chosen in
 #                                                 advance, e.g. on another dataset) to the largest N
-TABLE = sys.argv[1] if len(sys.argv) > 1 else "table.csv"
-PLOT = TABLE.replace(".csv", "_accuracy_curve.png") if len(sys.argv) > 1 else "accuracy_curve.png"
+TABLE = sys.argv[1] if len(sys.argv) > 1 else "results/gsm8k_skywork.csv"
+PLOT = TABLE.replace(".csv", "_accuracy_curve.png")
 FIXED_N = int(sys.argv[2]) if len(sys.argv) > 2 else None
 
 groups = {}

@@ -6,7 +6,7 @@ does not matter. Every math table has 256 answers per question.
 
 | File | Content | Used by |
 |---|---|---|
-| `../table.csv` | GSM8K, 1,319 questions, Skywork-Reward-V2-Qwen3-0.6B | `run_experiment.py` (default), `docs/` GSM8K results |
+| `gsm8k_skywork.csv` | GSM8K, 1,319 questions, Skywork-Reward-V2-Qwen3-0.6B | `run_experiment.py` (default), `docs/` GSM8K results |
 | `math500_Skywork-Reward-V2-Qwen3-0.6B.csv` | MATH-500, 500 questions, Skywork scorer | `experiments/real_data/`, `docs/` |
 | `math500_reward-model-deberta-v3-large-v2.csv` | MATH-500, same answers, DeBERTa (weakest) scorer: the only table with a significant peak (N*=2) | `experiments/real_data/`, `docs/` |
 | `math_skywork.csv` | Held-out MATH, 3,000 questions, Skywork scorer; **Manish's run** (Scholar) | README results table, `proof/verify_proof.py` |

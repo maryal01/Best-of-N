@@ -12,7 +12,7 @@ pip install numpy matplotlib
 pip install vllm transformers datasets
 python initialize_experiment.py # writes table.csv; download it
 
-# after collecting table.csv
+# after collecting table.csv, put it in results/gsm8k_skywork.csv
 python run_experiment.py
 ```
 

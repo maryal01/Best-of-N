@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Course project (CS578 Stat ML): **how well can the optimal N in Best-of-N be estimated from finite calibration data?**
-Proposal: `proposal.pdf`. Proofs: `proof/proof.pdf`, `proof/verify_proof.py`.
+Proposal: `docs/proposal.pdf`. Proofs: `proof/proof.pdf`, `proof/verify_proof.py`.
 
 ## Conventions
 - Code: simple, readable, commented; **no nested loops**; state assumptions explicitly.
@@ -29,5 +29,5 @@ Estimation: plug-in `p_hat_j`, `m_hat_j` from calibration data, `N_hat = argmax 
 | `experiments/figures/` | `make_summary_figure.py`: the 4-panel regret figure, read from `results/sweeps/` (no hand-typed numbers) |
 | `jobs/` | environment setup and chunk runners (Slurm array job and a plain-bash runner); usage is in each script's header |
 | `docs/` | experiment index and results write-ups with figures |
-| `results/`, `table.csv` | tables `question_id,score,correct`, 256 rows per question (GSM8K 1319 q; MATH-500 500 q with Skywork-0.6B and DeBERTa) |
+| `results/` | tables `question_id,score,correct`, 256 rows per question (GSM8K 1319 q; MATH-500 500 q with Skywork-0.6B and DeBERTa) |
 | `proof/` | monotonicity / optimal-N proofs and numerical checks |
